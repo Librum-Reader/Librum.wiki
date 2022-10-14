@@ -27,4 +27,10 @@ In this example, the user wants to add a book. To do this, the user needs to cli
 * The `BookStorageGateway::createBook` method (Adapters layer) maps the `BookModel` class to a `BookDto` class and sends it to `BookStorageAccess::createBook(BookDto book)`
 * The last step is the `BookStorageAccess::createBook` method, which sends a request to the API, with the book as payload, to be added to the database.
 <br>
-This actually is pretty precisely the data flow of adding a book.
+This actually is pretty precisely the data flow of adding a book in Librum.
+<br>
+
+### Accessing outside layers from inside layers
+You might have noticed, that for making a call to the API, classes in the Application layer would need to access a "Gateway" class in the Adapters layer, but this would contradict with rule that says `each layer can only access layers that are further inside`. To not create a dependency from the inner classes on the outer classes, but still be able to call it, we use [dependency inversion](https://en.wikipedia.org/wiki/Dependency_inversion_principle). All this means, is that:
+* Interfaces of outer layer classes, which should be called from an inner layer class, should be declared in that inner layer and then implemented by the outer layer class.
+* Dependencies on outer layers should be injected into the inner class (Dependencies on inner layers are injected too, but that isn't because of dependency inversion).
