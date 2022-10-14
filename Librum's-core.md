@@ -23,12 +23,12 @@ included text. For those document formats Librum provides additional features li
 text extraction and text selection.
 
 To access the text from the documents the generators must extract it somehow and make it available
-to the document class. However for the text selection feature the document class must also know <em>where</em>
+to the document class. However for the text selection feature the document class must also know <b>where</b>
 the extracted text is located on the page. For a zoom factor of 100% the absolute position of
 the text in the document can be used, however for larger or smaller zoom factors the position
 must be recalculated. To make this calculation as easy as possible, the Generators return an
-abstract representation (\ref Okular::TextPage) of the text which includes every character together
-with its <em>normalized</em> position. Normalized means that the width and height of the page is
+abstract representation of the text which includes every character together
+with its <b>normalized</b> position. Normalized means that the width and height of the page is
 in the range of 0 to 1, so a character in the middle of the page is at x=0.5 and y=0.5.
 
 
