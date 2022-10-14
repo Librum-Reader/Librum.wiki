@@ -6,8 +6,8 @@ The `Document` class abstracts all of this, it is able to find out what generato
 <br>
 
 ### Creating your own Generator
-To provide a short overview and don't reimplementing an existing generator we'll work on a Generator
-for the Magic document format, a non existing, pure virtual format :)
+To provide a short overview and don't re-implement an existing generator we'll work on a Generator
+for the "Magic document" format, a non existing, pure virtual format :)
 
 Lets assume we have some helper class (MagicDocument) which provides the following functionality for this
 document format:
@@ -139,12 +139,8 @@ void MagicGenerator::generatePixmap( Okular::PixmapRequest *request )
 }
 ```
 
-As you can see implementing a basic Generator is quite easy. The `loadDocument()` method opens the document file
-and extracts the number of pages. For every page in the document it adds an `Okular::Page` object to the pages vector
-which is passed in as method argument. Each page is initialized with its page number, width, height and initial rotation.
-These page objects will be stored in the document object and act as a container for the picture representation
-of the pages. This code is the same for nearly every Generator. On an failure the error() signal can be emitted
-to inform the user about the issue. This code is the same for nearly every Generator.
+As you can see implementing a basic Generator is quite easy.<br>
+The `loadDocument()` method opens the document file and extracts the number of pages. For every page in the document it adds an `Okular::Page` object to the pages vector which is passed in as method argument. Each page is initialized with its page number, width, height and initial rotation. These page objects will be stored in the document object and act as a container for the picture representation of the pages. This code is the same for nearly every Generator. On an failure the error() signal can be emitted to inform the user about the issue. This code is the same for nearly every Generator.
 
 In the `doCloseDocument()` method you should close the document and free all resources you have allocated in `openDocument()`.
 
@@ -293,7 +289,7 @@ And the last .xml file has the following content
 The last piece you need for a complete Generator is a CMakeLists.txt which compiles and installs the
 Generator. Our CMakeLists.txt looks like the following:
 
-```
+```cmake
 add_definitions(-DTRANSLATION_DOMAIN="okular_magic")
 
 macro_optional_find_package(Okular)
@@ -315,7 +311,7 @@ install( PROGRAMS okularApplication_magic.desktop org.kde.mobile.okular_magic.de
 install( FILES org.kde.okular-magic.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR} )
 ```
 
-The macro_optional_find_package(Okular) call is required to make the ${OKULAR_INCLUDE_DIR} and ${OKULAR_LIBRARIES}
+The `macro_optional_find_package(Okular)` call is required to make the `${OKULAR_INCLUDE_DIR}` and `${OKULAR_LIBRARIES}`
 variables available.
 
 Now you can compile the Generator plugin and install it. After a restart of Librum the new plugin is available
