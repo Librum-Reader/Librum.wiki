@@ -25,4 +25,4 @@ In this example, the user wants to add a book. To do this, the user needs to cli
 * The `BookController::addBook` method (Adapters layer) maps the string to a url type and sends it to the `BookService::addBook(url path)` method
 * The `BookService::addBook` method (Application layer) now does some internal work to add the book to the in-memory library and then calls the `BookStorageGateway::createBook(BookModel book)` method.
 * The `BookStorageGateway::createBook` method (Adapters layer) maps the `BookModel` class to a `BookDto` class and sends it to `BookStorageAccess::createBook(BookDto book)`
-* The last step is the `BookStorageAccess::createBook` method, which now sends a call to the API, which adds the book to the database.
+* The last step is the `BookStorageAccess::createBook` method, which sends a request to the API, with the book as payload, to be added to the database.
