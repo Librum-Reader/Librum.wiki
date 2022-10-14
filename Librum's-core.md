@@ -329,3 +329,142 @@ variables available.
 
 Now you can compile the Generator plugin and install it. After a restart of Librum the new plugin is available
 and you can open Magic documents.
+<br><br>
+
+
+### Adding TextPage support
+A Generator with TextPage support
+
+In this section we want to extend our Generator to support text search, text extraction and selection
+as well. For that the Generator must provide an `Okular::TextPage`
+object for every page which contains readable text.
+
+Since we use the helper class `MagicHelper` to read the data from the document we have to extend it first,
+so the new API looks as the following:
+
+```cpp
+class MagicHelper
+{
+    public:
+        MagicHelper();
+        ~MagicHelper();
+
+        bool loadDocument( const QString &fileName );
+
+        int numberOfPages() const;
+
+        QSize pageSize( int pageNumber ) const;
+
+        QImage pictureOfPage( int pageNumber ) const;
+
+        class TextInfo
+        {
+            public:
+                typedef QList<TextInfo> List;
+
+                QChar character;
+                qreal xPos;
+                qreal yPos;
+                qreal width;
+                qreal height;
+        };
+
+        TextInfo::List textOfPage( int pageNumber );
+
+    private:
+        ...
+};
+```
+`MagicHelper` has the new internal class `TextInfo` now, which contains a character and
+its absolute position on a page. Furthermore `MagicHelper` provides a method `textOfPage()`
+which returns a list of all `TextInfo` objects for a page.
+
+That's really an optimistic API, in reality it is sometimes quite hard to find out
+the position of single characters in a document format.
+
+With the extension of our helper class we can continue on extending our Generator now:
+
+```cpp
+#include "magichelper.h"
+
+#include <okular/core/generator.h>
+
+class MagicGenerator : public Okular::Generator
+{
+    public:
+        MagicGenerator( QObject *parent, const QVariantList &args );
+        ~MagicGenerator();
+
+        bool loadDocument( const QString &fileName, QVector<Okular::Page*> &pages );
+
+        bool canGeneratePixmap() const;
+        void generatePixmap( Okular::PixmapRequest *request );
+
+        virtual bool canGenerateTextPage() const;
+        virtual void generateTextPage( Okular::Page *page, enum Okular::GenerationType type = Okular::Synchronous );
+
+    protected:
+        bool doCloseDocument();
+
+    private:
+        MagicHelper m_magicHelper;
+};
+\endcode
+
+We have extended the `MagicGenerator` class by two methods `canGenerateTextPage()` and `generateTextPage()`.
+The first method is equal to `canGeneratePixmap()`, it returns whether the Generator is currently able to
+handle a new text page generation request. For linear Generators that should be always the case, however
+when the generation is done in a separated worker thread, this method might return `false`.
+In this case the document class will try to request the text page later again.
+
+The second method will generate the `Okular::TextPage` object for the passed page. Depending on the capabilities
+of the Generator and the passed type parameter that is done synchronously or asynchronously.
+
+Let us take a look at the implementation of these methods in our `MagicGenerator`:
+
+```cpp
+#include <okular/core/textpage.h>
+
+...
+
+MagicGenerator::MagicGenerator( QObject *parent, const QVariantList &args )
+    : Okular::Generator( parent, args )
+{
+    setFeature( TextExtraction );
+}
+
+bool MagicGenerator::canGenerateTextPage() const
+{
+    return true;
+}
+
+void MagicGenerator::generateTextPage( Okular::Page *page, enum Okular::GenerationType )
+{
+    MagicHelper::TextInfo::List characters = m_magicHelper.textOfPage( page->number() );
+    if ( characters.isEmpty() )
+        return;
+
+    Okular::TextPage *textPage = new Okular::TextPage;
+    for ( int i = 0; i < characters.count(); ++i ) {
+        qreal left = characters[ i ].xPos / page->width();
+        qreal top = characters[ i ].yPos / page->height();
+        qreal right = (characters[ i ].xPos + characters[ i ].width) / page->width();
+        qreal bottom = (characters[ i ].yPos + characters[ i ].height) / page->height();
+
+        textPage->append( characters[ i ].character,
+                          new Okular::NormalizedRect( left, top, right, bottom ) );
+    }
+
+    page->setTextPage( textPage );
+}
+```
+
+As you can see the `generateTextPage()` method just iterates over the list of characters returned
+by our `MagicHelper` helper class and adds the character and its normalized bounding rect to
+the Okular::TextPage object. At the end the text page is assigned to the page. We don't pay
+attention to the `GenerationType` parameter here, if your Generator want to use threads, it should
+check here whether the request shall be done asynchronously or synchronously and start the generation
+according to that. Additionally we have to tell the `Okular::Generator` base class that we support
+text handling by setting this flag in the constructor.
+
+In this state we can now search, select and extract text from Magic documents.
