@@ -1,0 +1,5 @@
+Librum's core shares it's origins with the core of [Okular](https://github.com/KDE/okular), thus the majority of documentation for Okular should hold true for Librum's core as well.
+
+### The big picture
+Librum's core mainly consists out of two components, the `Document` class and generators. Generators are specific to a MIME type, thus there is (usually) one generator for one MIME type (E.g. PdfGenerator). Those generators are the "low-level" components which are using specific libraries to parse a document and are able to retrieve data from it (e.g. the page count, the author, the title, images of the pages, ...).<br>
+The `Document` class abstracts all of this, it is able to find out what generator a document needs and to then create it. Using this generator, the `Document` class is able to get the needed data about a document in a unified way.
