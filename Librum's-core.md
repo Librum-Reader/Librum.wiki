@@ -9,7 +9,7 @@ The `Document` class abstracts all of this, it is able to find out what generato
 To provide a short overview and don't re-implement an existing generator we'll work on a Generator
 for the "Magic document" format, a non existing, pure virtual format :)
 
-Lets assume we have some helper class (MagicDocument) which provides the following functionality for this
+Lets assume we have some helper class (MagicHelper) which provides the following functionality for this
 document format:
  * Loading a document
  * Retrieving number of pages
@@ -18,11 +18,11 @@ document format:
 The class API looks like this
 
 ```cpp
-class MagicDocument
+class MagicHelper
 {
     public:
-        MagicDocument();
-        ~MagicDocument();
+        MagicHelper();
+        ~MagicHelper();
 
         bool loadDocument( const QString &fileName );
 
@@ -57,7 +57,7 @@ Our first version of our Generator is a basic one which just provides page pictu
 The API of the Generator looks like the following:
 
 ```cpp
-#include "magicdocument.h"
+#include "magichelper.h"
 
 #include <okular/core/generator.h>
 
@@ -76,7 +76,7 @@ class MagicGenerator : public Okular::Generator
         bool doCloseDocument();
 
     private:
-        MagicDocument mMagicDocument;
+        MagicHelper m_magicHelper;
 };
 ```
 
@@ -100,15 +100,15 @@ MagicGenerator::~MagicGenerator()
 
 bool MagicGenerator::loadDocument( const QString &fileName, QVector<Okular::Page*> &pages )
 {
-    if ( !mMagicDocument.loadDocument( fileName ) ) {
+    if ( !m_magicHelper.loadDocument( fileName ) ) {
         emit error( i18n( "Unable to load document" ), -1 );
         return false;
     }
 
-    pagesVector.resize( mMagicDocument.numberOfPages() );
+    pagesVector.resize( m_magicHelper.numberOfPages() );
 
-    for ( int i = 0; i < mMagicDocument.numberOfPages(); ++i ) {
-      const QSize size = mMagicDocument.pageSize( i );
+    for ( int i = 0; i < m_magicHelper.numberOfPages(); ++i ) {
+      const QSize size = m_magicHelper.pageSize( i );
 
       Okular::Page * page = new Okular::Page( i, size.width(), size.height(), Okular::Rotation0 );
       pages[ i ] = page;
@@ -129,7 +129,7 @@ bool MagicGenerator::canGeneratePixmap() const
 
 void MagicGenerator::generatePixmap( Okular::PixmapRequest *request )
 {
-    QImage image = mMagicDocument.pictureOfPage( request->pageNumber() );
+    QImage image = m_magicHelper.pictureOfPage( request->pageNumber() );
 
     image = image.scaled( request->width(), request->height(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation );
 
