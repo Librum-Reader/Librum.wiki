@@ -1,9 +1,24 @@
 Librum's core shares it's origins with the core of [Okular](https://github.com/KDE/okular), thus the majority of documentation for Okular should hold true for Librum's core as well.
 
 ### The big picture
-Librum's core mainly consists out of two components, the `Document` class and generators. Generators are specific to a MIME type, thus there is (usually) one generator for one MIME type (e.g. PdfGenerator). Those generators are the "low-level" components which are using specific libraries to parse a document and are able to retrieve data from it (e.g. the page count, the author, the title, images of the pages, ...).<br>
+Librum's core mainly consists out of two components: 
+* The `Document` class 
+* Generators
+
+Generators are specific to a MIME type, thus there is (usually) one generator for one MIME type (e.g. PdfGenerator). Those generators are the "low-level" components which are using specific libraries to parse a document and are able to retrieve data from it (e.g. the page count, the author, the title, images of the pages, ...).<br>
 The `Document` class abstracts all of this, it is able to find out what generator a document needs and to then create it. Using this generator, the `Document` class is able to provide the needed data about a document in a unified way.
-<br>
+<br><br>
+
+
+### Page display
+Pages can be displayed in two ways:
+* As Pixmaps
+* As `TextPage`s
+
+The pixmap representation of a page is basically just getting an image of it. Every generator needs to have at least the ability to represent a page as a pixmap. The downside of using pixmaps is, that you can only treat the page as an image, this means that its not possible to select text, highlight text, ...<br><br>
+The other option to use `TextPage`s, which are data structures, that hold text elements with different positions on the screen. Using `TextPage`s results in being able to treat the text on the page like actual text, thus being able to select it, highlight it, ...
+<br><br>
+
 
 ### Creating your own Generator
 To provide a short overview and don't re-implement an existing generator we'll work on a Generator
@@ -58,8 +73,7 @@ The API of the Generator looks like the following:
 
 ```cpp
 #include "magichelper.h"
-
-#include <okular/core/generator.h>
+#include "/core/generator.h"
 
 class MagicGenerator : public Okular::Generator
 {
@@ -83,8 +97,7 @@ class MagicGenerator : public Okular::Generator
 The implementation of the Generator looks like this:
 
 ```cpp
-#include <okular/core/page.h>
-
+#include "core/page.h"
 #include "magicgenerator.h"
 
 OKULAR_EXPORT_PLUGIN(MagicGenerator, "libokularGenerator_magic.json")
