@@ -23,4 +23,6 @@ Librum consists out of 4 Layers:
 In this example, the user wants to add a book. To do this, the user needs to click the "Add" button and choose a book. When clicking the "Add" button and choosing a book, the control might flow like this:
 * When the Book was chosen, the path of the book is sent as argument to the `BookController::addBook(string path)` method
 * The `BookController::addBook` method (Adapters layer) maps the string to a url type and sends it to the `BookService::addBook(url path)` method
-* The `BookService::addBook` method (Application layer) now does some internal work to add the book to the in-memory library and then calls the ``
+* The `BookService::addBook` method (Application layer) now does some internal work to add the book to the in-memory library and then calls the `BookStorageGateway::createBook(BookModel book)` method.
+* The `BookStorageGateway::createBook` method (Adapters layer) maps the `BookModel` class to a `BookDto` class and sends it to `BookStorageAccess::createBook(BookDto book)`
+* The last step is the `BookStorageAccess::createBook` method, which now sends a call to the API, which adds the book to the database.
