@@ -333,9 +333,7 @@ and you can open Magic documents.
 
 
 ### Adding TextPage support
-A Generator with TextPage support
-
-In this section we want to extend our Generator to support text search, text extraction and selection
+In this section we want to extend our Magic Generator to support text search, text extraction and selection
 as well. For that the Generator must provide an `Okular::TextPage`
 object for every page which contains readable text.
 
