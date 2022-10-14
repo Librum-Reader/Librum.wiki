@@ -7,7 +7,7 @@ The `Document` class abstracts all of this, it is able to find out what generato
 
 ### Creating your own Generator
 To provide a short overview and don't re-implement an existing generator we'll work on a Generator
-for the "Magic document" format, a non existing, pure virtual format :)
+for the "Magic" format, a non existing, pure virtual format :)
 
 Lets assume we have some helper class (MagicHelper) which provides the following functionality for this
 document format:
@@ -167,7 +167,7 @@ Every Generator needs 1 .json, 3 .desktop files, and 1 .xml file:
 * org.kde.mobile.okular_&lt;name&gt;.desktop
 * org.kde.okular-&lt;name&gt;.metainfo.xml
 
-where &lt;name&gt; should be the name of the document format. So for our Magic Document Generator we
+where &lt;name&gt; should be the name of the document format. So for our Magic Generator we
 create the following 4 files:
 
 * libokularGenerator_magic.json
