@@ -1,6 +1,6 @@
 Librum's core shares it's origins with the core of [Okular](https://github.com/KDE/okular), thus the majority of documentation for Okular should hold true for Librum's core as well.
 
-### The big picture
+## The big picture
 Librum's core mainly consists out of two components: 
 * The `Document` class 
 * Generators
@@ -10,17 +10,34 @@ The `Document` class abstracts all of this, it is able to find out what generato
 <br><br>
 
 
-### Page display
+## How pages are displayed
 Pages can be displayed in two ways:
 * As Pixmaps
 * As `TextPage`s
 
-The pixmap representation of a page is basically just getting an image of it. Every generator needs to have at least the ability to represent a page as a pixmap. The downside of using pixmaps is, that you can only treat the page as an image, this means that its not possible to select text, highlight text, ...<br><br>
-The other option to use `TextPage`s, which are data structures, that hold text elements with different positions on the screen. Using `TextPage`s results in being able to treat the text on the page like actual text, thus being able to select it, highlight it, ...
+The pixmap representation of a page is basically just getting an image of the Page. Every generator needs to have at least the ability to represent a page as a pixmap. The downside of using pixmaps is, that you can only treat the page as an image, this means that its not possible to select text, search text, ...<br><br>
+
+Some document formats however support more functionality than just representing a page as an image.
+PDF, PostScript, DVI and DeJaVu for example contains a machine readable representation of the
+included text. For those document formats Librum provides additional features like text search,
+text extraction and text selection.
+
+To access the text from the documents the generators must extract it somehow and make it available
+to the document class. However for the text selection feature the document class must also know <em>where</em>
+the extracted text is located on the page. For a zoom factor of 100% the absolute position of
+the text in the document can be used, however for larger or smaller zoom factors the position
+must be recalculated. To make this calculation as easy as possible, the Generators return an
+abstract representation (\ref Okular::TextPage) of the text which includes every character together
+with its <em>normalized</em> position. Normalized means that the width and height of the page is
+in the range of 0 to 1, so a character in the middle of the page is at x=0.5 and y=0.5.
+
+
+So when you want to know where this character is located on the page which is zoomed at 300%, you just
+multiply the position by 3 * page width (and page height) and get the absolute position for this zoom level.
 <br><br>
 
 
-### Creating your own Generator
+## Creating your own Generator
 To provide a short overview and don't re-implement an existing generator we'll work on a Generator
 for the "Magic" format, a non existing, pure virtual format :)
 
@@ -332,7 +349,7 @@ and you can open Magic documents.
 <br><br>
 
 
-### Adding TextPage support
+## Adding TextPage support
 In this section we want to extend our Magic Generator to support text search, text extraction and selection
 as well. For that the Generator must provide an `Okular::TextPage`
 object for every page which contains readable text.
