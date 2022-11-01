@@ -1,0 +1,35 @@
+# Big picture
+
+Librum's library is split up into two parts:
+- local library
+- server library
+
+The first part is the "local library," which keeps track of the books that are currently downloaded, and the second part is the "server library," which contains all of the books that the user owns.<br>
+It is important to remember that the server's library contains all of the books from the time the user was last online.
+If a user adds a book while offline, it will be added to the local library but not to the server library until the user reconnects. 
+
+
+# The local library
+The local library is a simple set of files that is kept up to date during Librum's runtime; it stores the books' data in JSON and adds, updates, or removes data based on the operations performed in-app.<br>
+Every user has a unique folder whose name is based on the user's email address. Inside of this folder are files which each correspond to a book. These files are named by the book's uuid with the .libmeta extension appended.<br>
+An example of such a file could look like this:<br><br>
+09ffa03c-5703-40a1-881a-cc08caea8251.libmeta:<br>
+```
+{
+    "addedToLibrary": "17:14:07 - 01.11.2022",
+    "author": "Some Author",
+    "creationDate": "Friday, 29. May 2020 13:20:30 UTC",
+    "creator": "",
+    "currentPage": 217,
+    "documentSize": "18,8 MiB",
+    "filePath": "file:///home/user/path/to/book.pdf",
+    "format": "pdf",
+    "language": "German",
+    "lastModified": "17:14:11 - 01.11.2022",
+    "lastOpened": "17:23:57 - 01.11.2022",
+    "pageCount": 901,
+    "pagesSize": "187 x 235 mm (Portrait Custom)",
+    "title": "SomeBook",
+    "uuid": "09ffa03c-5703-40a1-881a-cc08caea8251"
+}
+```
