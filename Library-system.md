@@ -24,7 +24,7 @@ An example of such a file could look like this:<br><br>
     "documentSize": "18,8 MiB",
     "filePath": "file:///home/user/path/to/book.pdf",
     "format": "pdf",
-    "language": "German",
+    "language": "English",
     "lastModified": "17:14:11 - 01.11.2022",
     "lastOpened": "17:23:57 - 01.11.2022",
     "pageCount": 901,
@@ -33,3 +33,6 @@ An example of such a file could look like this:<br><br>
     "uuid": "09ffa03c-5703-40a1-881a-cc08caea8251"
 }
 ```
+In Librum this local library is maintained by the [`DownloadedBooksTracker`](https://github.com/Librum-Reader/Librum/blob/main/src/application/utility/downloaded_books_tracker.hpp) class. This class performs operations such as adding, updating and deleting books from the local library.
+
+# The server library
