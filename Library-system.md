@@ -13,7 +13,7 @@ If a user adds a book while offline, it will be added to the local library but n
 The local library is a simple set of files that is kept up to date during Librum's runtime; it stores the books' data in JSON and adds, updates, or removes data based on the operations performed in-app.<br>
 Every user has a unique folder whose name is based on the user's email address. Inside of this folder are files which each correspond to a book. These files are named by the book's uuid with the .libmeta extension appended.<br>
 An example of such a file could look like this:<br><br>
-09ffa03c-5703-40a1-881a-cc08caea8251.libmeta:<br>
+09ffa03c-5703-40a1-881a-cc08caea8251.libmeta<br>
 ```
 {
     "addedToLibrary": "17:14:07 - 01.11.2022",
