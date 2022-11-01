@@ -36,4 +36,12 @@ An example of such a file could look like this:<br><br>
 In Librum this local-library is maintained by the [`DownloadedBooksTracker`](https://github.com/Librum-Reader/Librum/blob/main/src/application/utility/downloaded_books_tracker.hpp) class. This class performs operations such as adding, updating and deleting books from the local-library.
 
 # The server library
-The server-library refers to the books actually stored in the database, the source code is located in [Librum-Server](https://github.com/Librum-Reader/Librum-Server). Books in the server-library are persistently located on the server and thus accessible from all the user's devices. When a user adds a book via the Librum client application while being connected to the internet, the book is added to both the local-library and the server-library. If the user does not have an internet connection while adding a book, the book will be added to the local-library and synced to the server-library the next time a internet connection is available.
+The server-library refers to the books actually stored in the database, the source code is located in [Librum-Server](https://github.com/Librum-Reader/Librum-Server).<br>
+Books in the server-library are persistently located on the server and thus accessible from all the user's devices. When a user adds a book via the Librum client application while being connected to the internet, the book is added to both the local-library and the server-library. If the user does not have an internet connection while adding a book, the book will be added to the local-library and synced to the server-library the next time a internet connection is available.
+
+# How books are loaded
+On login both the local-library ([DownloadedBooksTracker](https://github.com/Librum-Reader/Librum/blob/main/src/application/utility/downloaded_books_tracker.hpp)) and the server-library books are requested. If the user is not connected to the internet, the books from the local library are used; otherwise, the books from the server-library are used.<br>
+During runtime, the client sends a poll-request to the server asking if there have been any changes (e.g., every 30s). If there is a change, the modifications are merged.<br>
+
+### Merging changes
+The way changes are merged is very simple, every book has a property called `lastModified`, if the server-library's book's `lastModified` is later than the the `lastModified` of the local-library, the local-library's book is overwritten with the one of the server-library and vice versa.
