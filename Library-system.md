@@ -42,6 +42,5 @@ Books in the server-library are persistently located on the server and thus acce
 # How books are loaded
 On login both the local-library ([DownloadedBooksTracker](https://github.com/Librum-Reader/Librum/blob/main/src/application/utility/downloaded_books_tracker.hpp)) and the server-library books are requested. If the user is not connected to the internet, the books from the local library are used; otherwise, the books from the server-library are used.<br>
 During runtime, the client sends a poll-request to the server asking if there have been any changes (e.g., every 30s). If there is a change, the modifications are merged.<br>
-
-### Merging changes
+## Merging changes
 The way changes are merged is very simple, every book has a property called `lastModified`, if the server-library's book's `lastModified` is later than the the `lastModified` of the local-library, the local-library's book is overwritten with the one of the server-library and vice versa.
