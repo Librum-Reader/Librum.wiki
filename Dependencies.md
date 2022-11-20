@@ -12,7 +12,7 @@ Librum uses Qt5 all over the application for e.g.:
 - Communication across classes and layers via signals and slots
 
 # boost-ext::di
-Librum uses dependency injection in order to archive an easier testable and less coupled system, therefor it uses the dependency injection library boost-ext::di. It simplifies construction dependencies, thus making the actual injection much less painful.
+Librum uses dependency injection in order to archive an easier testable and less coupled system, therefor it uses the dependency injection library boost-ext::di. It simplifies construction of dependencies, thus making the actual injection much less painful.
 <br>
 
 # googletest
