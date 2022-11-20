@@ -1,9 +1,9 @@
-Librum tries to have as few dependencies as possible and keeping them up to date. Librum currently depends on only 3 libraries which are:
+Librum tries to have as few dependencies as possible while also keeping them up to date. Librum currently relies on only three libraries which are:
 - Qt5
 - boost-ext::di
 - googletest
 
-All dependencies (except Qt5) are build from source (see [libs](https://github.com/Librum-Reader/Librum/tree/main/libs) folder) and compiled into the application to avoid any potential cross platform compatibility issues.
+All dependencies (except Qt5) are build from source (see [libs](https://github.com/Librum-Reader/Librum/tree/main/libs) folder) and compiled directly into the application to avoid any cross platform compatibility issues.
 
 # Qt5
 Librum heavily uses Qt5 all over the application, e.g.:
