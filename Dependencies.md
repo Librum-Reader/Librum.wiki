@@ -1,4 +1,4 @@
-Librum tries to have as few dependencies as possible while also keeping them up to date. Librum currently relies on only three libraries which are:
+Librum tries to have as few dependencies as possible while also keeping them up to date. It currently relies on only three libraries which are:
 - Qt5
 - boost-ext::di
 - googletest
