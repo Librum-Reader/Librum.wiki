@@ -1,6 +1,7 @@
-Librum tries to have as few dependencies as possible while also keeping them up to date. Librum currently relies on three libraries:
+Librum tries to have as few dependencies as possible while also keeping them up to date. Librum currently relies on four libraries:
 - Qt5
 - boost-ext::di
+- rapidfuzz-cpp
 - googletest
 
 All dependencies (except Qt5) are build from source (see [libs](https://github.com/Librum-Reader/Librum/tree/main/libs) folder) and compiled directly into the application to avoid any cross platform compatibility issues.
@@ -13,6 +14,10 @@ Librum uses Qt5 all over the application for e.g.:
 
 # boost-ext::di
 Librum uses dependency injection in order to archive an easier testable and less coupled system, therefor it uses the dependency injection library boost-ext::di. It simplifies construction of dependencies, thus making the actual injection much less painful.
+<br>
+
+# rapidfuzz-cpp
+To be able to sort libraries of books by query strings, Librum uses rapidfuzz-cpp. This library provides an easy interface to Levenshtein calculations that Librum uses to sort books by similarity (Fuzz searching).
 <br>
 
 # googletest
