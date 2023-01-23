@@ -1,0 +1,2 @@
+### An overview
+Librum's settings system is rather simple. All the settings are saved in local files, which are managed by Qt's [QSettings](https://doc.qt.io/qt-5/qsettings.html) class. Librum simply provides a wrapper around this, abstracting it to 3 operations: read, write and reset.
