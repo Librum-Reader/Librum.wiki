@@ -11,7 +11,7 @@ When you read or write a setting, you must specify the group it belongs to. This
 
 # Loading default settings
 When the user logs into the application, the [SettingsService](https://github.com/Librum-Reader/Librum/blob/main/src/application/services/settings_service.hpp) is notified and loads in values from several default settings files.<br>
-These default settings files are simple json files, containing many default settings, in the format: `"settingName": "settingValue"`. There is a default settings file for each settings group, e.g. "default_appearance_settings.json".<br><br>
+These default settings files are simple json files, containing numerous default settings, in the format: `"settingName": "settingValue"`. There is a default settings file for each settings group, e.g. "default_appearance_settings.json".<br><br>
 
 When the application starts up and Librum loads these json files into memory, it iterates through their key-value pairs, and checks if a setting with this key already exists in the user's unique settings file. If a setting with the given key already exists, nothing happens; if there isn't, Librum adds the key and its value to the user's settings file.<br>
 Because none of the default keys exist in the user's settings file at that time, the user gets the default settings on the first login.<br>
