@@ -3,7 +3,7 @@ Librum's settings system is rather simple. All the settings are saved in local f
 To access any data from the [SettingsService](https://github.com/Librum-Reader/Librum/blob/main/src/application/services/settings_service.hpp), you need to use a **key** which is a enum value representing the setting's name. 
 
 # Strong types
-Instead of accessing settings via raw strings, as originally intended, Librum took the approach of using enums to represent all settings (listed [here](https://github.com/Librum-Reader/Librum/blob/main/src/application/common/enums/setting_keys.hpp)). These enums exist just as a convenience to not have to deal with raw strings. Under the hood, each enum key is dynamically converted to a string and stored as such, this is done by using Qt's [QMetaEnum](https://doc.qt.io/qt-5/qmetaenum.html) class.
+Instead of accessing settings via raw strings, as originally intended, Librum took the approach of using enums to represent all settings (listed [here](https://github.com/Librum-Reader/Librum/blob/main/src/application/common/enums/setting_keys.hpp)). These enums exist just as a convenience to not have to deal with raw strings. Under the hood, each enum key is dynamically converted to a string and stored as such. This is done by using Qt's [QMetaEnum](https://doc.qt.io/qt-5/qmetaenum.html) class.
 
 # Groups
 Settings in Librum are separated into groups (e.g. Appearance, General, Shortcuts, ...). Those groups are also enum values, which offers the same benefits as with **keys** (The groups enum is [here](https://github.com/Librum-Reader/Librum/blob/main/src/application/common/enums/setting_groups.hpp)).<br>
