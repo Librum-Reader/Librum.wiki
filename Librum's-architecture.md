@@ -19,6 +19,7 @@ Librum consists of 4 Layers:
 * The <b>Adapters</b> layer is purely an abstraction layer. It exists to decouple the <b>Presentation</b> and <b>Infrastructure</b> layer from the <b>Application</b> layer. The Adapters layer mainly contains two types of classes: "Controllers" and "Gateways". Controllers are classes that are accessible to the UI, which when called, map the data provided by the UI to the data type the Application layer wants and then delegate the call to the appropriate service (Application layer). "Gateways" do the same, just between the Application and the Infrastructure. They get data from a service, map it to what the infrastructure class wants, and then delegate the call.
 <br>
 
+
 ### An example of control flow
 In this example, the user wants to add a book. To do this, the user needs to click the "Add" button and choose a book. When clicking the "Add" button and choosing a book, the control might flow like this:
 * When the book is chosen, the path of the book is sent as an argument to the `BookController::addBook(string path)` method
@@ -29,10 +30,12 @@ In this example, the user wants to add a book. To do this, the user needs to cli
 <br>
 This actually is pretty precisely the data flow of adding a book in Librum.
 <br>
+<br>
 
 ## General ##
 In general we can say that any action that is triggered (as the "add book" action described above) calls a method in an `xController` class. This controller class then converts the data provided by the user to the data format the application requires and calls the `xService`. The `xService` then processes the request, it potentially uses a class from the domain layer (e.g. the `Book` class) and then issues a storage request to the `xGateway` class. This `xGateway` class has the same purpose as the `xController` class, it converts the data from one format to another, but instead of converting the user provided data to the data type the application needs (as the `xController` does), the `xGateway` class converts the data application provided to the data type the backend Server needs. This `xGateway` class then calls the `xStorageAccess` class which sends an HTTP request to the backend Server and thus stores the data.<br>
 At this point you might think that the `xController` and `xGateway` classes seem unnecessary and inconvenient, but these classes are key to archiving a loosely coupled system. Using these "conversion" classes, we make sure that the application does not depend on the UI nor on the backend Server. This means that we can change the UI and the backend Server as we want, without requiring changes to Librum's application layer.
+<br>
 <br>
 
 ### Accessing outside layers from inside layers
