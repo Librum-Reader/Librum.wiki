@@ -30,6 +30,11 @@ In this example, the user wants to add a book. To do this, the user needs to cli
 This actually is pretty precisely the data flow of adding a book in Librum.
 <br>
 
+## General ##
+In general we can say that any action that is triggered (as the "add book" action described above) calls a method in an `xController` class. This controller class then converts the data provided by the user to the data format the application requires and calls the `xService`. The `xService` then processes the request, it potentially uses a class from the domain layer (e.g. the `Book` class) and then issues a storage request to the `xGateway` class. This `xGateway` class has the same purpose as the `xController` class, it converts the data from one format to another, but instead of converting the user provided data to the data type the application needs (as the `xController` does), the `xGateway` class converts the data application provided to the data type the backend Server needs. This `xGateway` class then calls the `xStorageAccess` class which sends an HTTP request to the backend Server and thus stores the data.<br>
+At this point you might think that the `xController` and `xGateway` classes seem unnecessary and inconvenient, but these classes are key to archiving a loosely coupled system. Using these "conversion" classes, we make sure that the application does not depend on the UI nor on the backend Server. This means that we can change the UI and the backend Server as we want, without requiring changes to Librum's application layer.
+<br>
+
 ### Accessing outside layers from inside layers
 You might have noticed that to make a call to the API, classes in the Application layer would need to access a "Gateway" class in the Adapters layer, but this would contradict the rule that says `each layer can only access layers that are further inside`. To not create a dependency from the inner classes on the outer classes but still be able to call them, we use [dependency inversion](https://en.wikipedia.org/wiki/Dependency_inversion_principle). All this means is that:
 * Interfaces of outer layer classes, which should be called from an inner layer class, should be declared in that inner layer and then implemented by the outer layer class.
