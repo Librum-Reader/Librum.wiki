@@ -1,13 +1,14 @@
 Librum tries to have as few dependencies as possible while also keeping them up to date. Librum currently relies on four libraries:
-- Qt5
+- Qt 6.5
 - boost-ext::di
 - rapidfuzz-cpp
+- mupdf
 - googletest
 
-All dependencies (except Qt5) are build from source (see [libs](https://github.com/Librum-Reader/Librum/tree/main/libs) folder) and compiled directly into the application to avoid any cross platform compatibility issues.
+All dependencies (except Qt6) are build from source (see [libs](https://github.com/Librum-Reader/Librum/tree/main/libs) folder) and compiled directly into the application to avoid any cross platform compatibility issues.
 
 # Qt5
-Librum uses Qt5 all over the application for e.g.:
+Librum uses Qt6 all over the application for e.g.:
 - The GUI
 - More types with higher abstractions (e.g. QDateTime, QString, ...)
 - Communication across classes and layers via signals and slots
@@ -19,6 +20,9 @@ Librum uses dependency injection in order to archive an easier testable and less
 # rapidfuzz-cpp
 To be able to sort libraries of books by query strings, Librum uses rapidfuzz-cpp. This library provides an easy interface to Levenshtein calculations that Librum uses to sort books by similarity (Fuzz searching).
 <br>
+
+# mupdf
+Librum uses mupdf to render, edit, annotate and transform pages. It is a very fast, cross platform rendering library that makes it possible for Librum to display books.
 
 # googletest
 As a testing framework, Librum uses googletest (and googlemock).
