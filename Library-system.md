@@ -33,7 +33,7 @@ An example of such a file could look like this:<br><br>
     "uuid": "09ffa03c-5703-40a1-881a-cc08caea8251"
 }
 ```
-In Librum this local-library is maintained by the [`DownloadedBooksTracker`](https://github.com/Librum-Reader/Librum/blob/main/src/application/utility/downloaded_books_tracker.hpp) class. This class performs operations such as adding, updating and deleting books from the local-library.
+In Librum this local-library is maintained by the [`LocalLibraryTracker`](https://github.com/Librum-Reader/Librum/blob/main/src/application/utility/local_library_tracker.hpp) class. This class performs operations such as adding, updating and deleting books from the local-library.
 
 # The server library
 The server-library refers to the books actually stored in the database, the source code is located in [Librum-Server](https://github.com/Librum-Reader/Librum-Server).<br>
