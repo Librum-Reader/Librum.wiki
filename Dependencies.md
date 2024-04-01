@@ -7,7 +7,7 @@ Librum tries to have as few dependencies as possible while also keeping them up 
 
 All dependencies (except Qt6) are build from source (see [libs](https://github.com/Librum-Reader/Librum/tree/main/libs) folder) and compiled directly into the application to avoid any cross platform compatibility issues.
 
-# Qt5
+# Qt6
 Librum uses Qt6 all over the application for e.g.:
 - The GUI
 - More types with higher abstractions (e.g. QDateTime, QString, ...)
