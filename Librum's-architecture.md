@@ -30,11 +30,11 @@ For example a vertical slice dealing with the User would contain:
 
 ### Example
 In this example, the user wants to add a book. To do this, the user needs to click the "Add" button and choose a book. When clicking the "Add" button and choosing a book, the control might flow like this:
-* When the book is chosen, the path of the book is sent as an argument to the `BookController::addBook(string path)` method
-* The `BookController::addBook` method (Adapters layer) maps the string to a local file path and calls `LibraryService::addBook`
-* The `LibraryService::addBook` method (Application layer) now creates types of the `Book` class (Domain layer) and adds it to the in-memory library. To save the book to the server, it then calls the `BookStorageGateway::createBook(BookModel book)` method.
-* The `BookStorageGateway::createBook` method (Adapters layer) maps the `Book` class to JSON and sends it to `BookStorageAccess::createBook(BookDto book)`
-* The last step is the `BookStorageAccess::createBook` method, which sends a request to the API, with the book as a payload, to be added to the database.
+* When the book is chosen, the path of the book is sent as an argument to the `LibraryController::addBook(string path)` method
+* The `LibraryController::addBook` method (Adapters layer) maps the string to a local file path and calls `LibraryService::addBook`
+* The `LibraryService::addBook` method (Application layer) now creates types of the `Book` class (Domain layer) and adds it to the in-memory library. To save the book to the server, it then calls the `LibraryStorageGateway::createBook(BookModel book)` method.
+* The `LibraryStorageGateway::createBook` method (Adapters layer) maps the `Book` class to JSON and sends it to `LibraryStorageAccess::createBook(BookDto book)`
+* The last step is the `LibraryStorageAccess::createBook` method, which sends a request to the API, with the book as a payload, to be added to the database.
 <br>
 This actually is pretty precisely the data flow of adding a book in Librum.
 <br>
