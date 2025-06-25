@@ -95,4 +95,8 @@ You might have noticed that to make a call to the API, classes in the Applicatio
 * Dependencies on outer layers should then be injected into the inner class. This happens automatically when the classes are registered with our dependency injection library (see the [dependency injection file](https://github.com/Librum-Reader/Librum/blob/main/src/dependency_injection.hpp))
 
 <br>
-Dependency inversion and injection is a topic on itself, feel free to read up on it [here](https://medium.com/ssense-tech/dependency-injection-vs-dependency-inversion-vs-inversion-of-control-lets-set-the-record-straight-5dc818dc32d1).
+Dependency inversion and injection is a topic in itself and lies the foundations for the SOLID architectural principles, feel free to read up on it.
+
+---
+
+➡️ Next: [🔌 Talking to the Backend](https://github.com/Librum-Reader/Librum/wiki/API-communication)
