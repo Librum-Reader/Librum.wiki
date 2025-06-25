@@ -6,4 +6,4 @@ If you have any questions along the way, feel free to open a ticket or reach out
 
 ---
 
-➡️ Next: [📦 Dependencies](Dependencies)
+➡️ Let's get started: [📦 Dependencies](Dependencies)
