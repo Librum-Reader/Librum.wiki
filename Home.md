@@ -1,4 +1,4 @@
-Welcome to the Librum wiki!
+# Welcome to the Librum wiki!
 
 Everything you need to know about how Librum works internally can be found right here. We'll start by going over Librum's dependencies, explain the general architecture and then go over how Librum communicates to the backend. Finally we will be looking into some of Librum's important subsystems.
 
