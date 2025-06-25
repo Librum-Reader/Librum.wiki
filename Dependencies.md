@@ -43,3 +43,8 @@ All the access to mupdf happens in the application layer (see Librum's Architect
 
 ## googletest
 A simple testing framework, Librum uses googletest (and googlemock) for creating unit tests across the code base.
+
+
+---
+
+➡️ Next: [🏗️ The Architecture](https://github.com/Librum-Reader/Librum/wiki/Librum's-architecture)
