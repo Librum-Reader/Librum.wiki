@@ -1,3 +1,5 @@
+## Let's start off by looking into the Dependencies of Librum!
+
 Librum tries to have as few dependencies as possible while also keeping them up to date. Librum currently relies on four libraries:
 - Qt 6.5
 - boost-ext::di
